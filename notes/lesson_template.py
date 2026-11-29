@@ -26,9 +26,8 @@ Doctests:
   succeeds.
 - Each example should be self-contained and instructive, focusing on the core concept.
 
-Type Hints & Mypy:
-- Consider adding type hints to functions to improve clarity and help with static
-  analysis.
+Type annotations:
+- Annotate function parameters and return types.
 - For instance, specify return types (e.g., `async def demonstrate_concept() -> str:`).
 - If tasks or external constructs are used, consider using `Awaitable` or `Callable`
   where appropriate.

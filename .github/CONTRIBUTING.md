@@ -35,7 +35,7 @@ $ uv run ruff format . --check
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check --error-on-warning
 ```
 
 Test:
