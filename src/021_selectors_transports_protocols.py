@@ -97,7 +97,6 @@ class EchoClientProtocol(asyncio.Protocol):
 
     def connection_made(self, transport: asyncio.BaseTransport) -> None:
         """Handle connection establishment."""
-        # Store transport for closing later, cast to Transport to satisfy mypy
         self.transport = cast("asyncio.Transport", transport)
 
     def send(self) -> None:

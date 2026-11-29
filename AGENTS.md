@@ -16,7 +16,7 @@ what was asked for.
 | `notes/progression.md` | The curriculum plan the lessons were built against. |
 | `notes/recommendations.md` | Content-balance review notes. |
 | `notes/libs/cpython-asyncio-doctest.md` | Doctest patterns from CPython; run by hand via `gp-libs`, not by pytest. |
-| `.github/workflows/tests.yml` | CI: ruff, mypy, pytest. |
+| `.github/workflows/tests.yml` | CI: ruff, ty, pytest. |
 | `README.md` | Lesson map and quick start. |
 
 ## Which policy applies
@@ -46,6 +46,23 @@ doctest imports what it uses, typically `import asyncio`. A lesson never
 imports another lesson — each file is self-contained. Keep
 `asyncio.sleep()` calls in doctests at 0.001 seconds; slower sleeps slow
 the whole suite for no realism gained.
+
+## Python typing
+
+Give callers the most precise signature that covers supported behavior. Use
+`object` for a parameter only when every value is valid or when the function
+accepts unknown input for validation. Narrow unknown values before using them.
+Reserve `Any` for an inherently dynamic interface where Python cannot express
+the input contract. Explain the reason there and keep unchecked values out of
+the rest of the API.
+
+Before weakening a type, inspect real callers and try a precise alternative.
+A union can describe known alternatives, a protocol can name the operations a
+caller must provide, and a type parameter can preserve the relationship between
+an input and its result. Try both a supported call and a plausible misuse with
+ty. Check what downstream callers infer, whether the error is understandable,
+and whether existing valid calls still work. Never widen a type, cast a value,
+or suppress a diagnostic solely to make the checker pass.
 
 ## References
 

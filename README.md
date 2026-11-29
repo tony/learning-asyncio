@@ -111,7 +111,7 @@ $ uv run ruff format .
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check --error-on-warning
 ```
 
 Watch mode, re-running affected tests on save:
@@ -127,7 +127,7 @@ enforces.
 
 - Python `>=3.14,<4.0`
 - No external dependencies for the lessons themselves
-- Development tools — pytest, ruff, mypy — installed via
+- Development tools — pytest, ruff, ty — installed via
   `uv sync --all-extras --dev`
 
 ## Notes
