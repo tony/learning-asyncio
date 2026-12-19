@@ -23,6 +23,8 @@ dev = [
 
 [tool.uv.exclude-newer-package]
 ty = false
+# Adopt ruff releases immediately, bypassing the global cooldown.
+ruff = false
 
 [tool.ty.environment]
 python-version = "3.14"
